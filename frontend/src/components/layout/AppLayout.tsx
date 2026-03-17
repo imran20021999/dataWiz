@@ -62,12 +62,6 @@ const ChevronLeftIcon = (props: SvgIconProps) => (
   </SvgIcon>
 )
 
-const ChevronRightIcon = (props: SvgIconProps) => (
-  <SvgIcon {...props}>
-    <path d="m8.6 5-1.6 1.5L12 12l-5 5.5L8.6 19 15 12 8.6 5z" />
-  </SvgIcon>
-)
-
 const UserIcon = (props: SvgIconProps) => (
   <SvgIcon {...props}>
     <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.42 0-8 2.01-8 4.5V21h16v-2.5c0-2.49-3.58-4.5-8-4.5z" />
@@ -135,24 +129,39 @@ export const AppLayout = () => {
           gap: 1,
         }}
       >
-        <Box sx={{ minWidth: 0 }}>
-          <Typography variant="h6" sx={{ fontWeight: 800, color: 'primary.main' }}>
-            {compact ? 'DW' : 'DataWiz'}
-          </Typography>
-          {!compact ? (
-            <Typography variant="body2" color="text.secondary">
-              Analytics workspace
-            </Typography>
-          ) : null}
-        </Box>
-
-        {!mobile ? (
-          <Tooltip title={compact ? 'Expand menu' : 'Collapse menu'} placement="right">
-            <IconButton size="small" onClick={toggleDesktopDrawer} aria-label="toggle sidebar">
-              {compact ? <ChevronRightIcon sx={iconSx} /> : <ChevronLeftIcon sx={iconSx} />}
-            </IconButton>
+        {compact ? (
+          <Tooltip title="Open menu" placement="right">
+            <Box
+              onClick={toggleDesktopDrawer}
+              sx={{ minWidth: 0, cursor: 'pointer', userSelect: 'none' }}
+              role="button"
+              aria-label="open sidebar"
+            >
+              <Typography variant="h6" sx={{ fontWeight: 800, color: 'primary.main' }}>
+                DW
+              </Typography>
+            </Box>
           </Tooltip>
-        ) : null}
+        ) : (
+          <>
+            <Box sx={{ minWidth: 0 }}>
+              <Typography variant="h6" sx={{ fontWeight: 800, color: 'primary.main' }}>
+                DataWiz
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                Analytics workspace
+              </Typography>
+            </Box>
+
+            {!mobile ? (
+              <Tooltip title="Collapse menu" placement="right">
+                <IconButton size="small" onClick={toggleDesktopDrawer} aria-label="collapse sidebar">
+                  <ChevronLeftIcon sx={iconSx} />
+                </IconButton>
+              </Tooltip>
+            ) : null}
+          </>
+        )}
       </Box>
 
       <Divider />
