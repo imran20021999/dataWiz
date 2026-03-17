@@ -1,0 +1,7 @@
+﻿{
+  "datasource_id": "de305d54-75b4-431b-adb2-eb6b9e546014",
+  "query_type": "sql",
+  "query_text": "SELECT country, COUNT(*) AS total FROM users GROUP BY country",
+  "max_rows": 5000,
+  "timeout_sec": 30
+}

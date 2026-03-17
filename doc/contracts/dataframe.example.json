@@ -1,0 +1,15 @@
+﻿{
+  "columns": [
+    { "name": "country", "type": "string" },
+    { "name": "total", "type": "number" }
+  ],
+  "rows": [
+    ["US", 100],
+    ["UK", 80]
+  ],
+  "meta": {
+    "row_count": 2,
+    "elapsed_ms": 42,
+    "cached": false
+  }
+}

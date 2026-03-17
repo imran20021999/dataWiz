@@ -1,0 +1,51 @@
+﻿services:
+  metadata-postgres:
+    image: postgres:16
+    container_name: datawiz-meta-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: datawiz_meta
+    ports:
+      - "5432:5432"
+    volumes:
+      - meta_pg_data:/var/lib/postgresql/data
+
+  analytics-postgres:
+    image: postgres:16
+    container_name: datawiz-analytics-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: sample_analytics
+    ports:
+      - "5433:5432"
+    volumes:
+      - analytics_pg_data:/var/lib/postgresql/data
+      - ./sql/init_sample.sql:/docker-entrypoint-initdb.d/init_sample.sql:ro
+
+  redis:
+    image: redis:7
+    container_name: datawiz-redis
+    ports:
+      - "6379:6379"
+
+  opensearch:
+    image: opensearchproject/opensearch:2.19.0
+    container_name: datawiz-opensearch
+    environment:
+      discovery.type: single-node
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      DISABLE_SECURITY_PLUGIN: "true"
+      OPENSEARCH_INITIAL_ADMIN_PASSWORD: "DatawizAdmin#2026"
+      OPENSEARCH_JAVA_OPTS: "-Xms512m -Xmx512m"
+    ports:
+      - "9200:9200"
+      - "9600:9600"
+    volumes:
+      - opensearch_data:/usr/share/opensearch/data
+
+volumes:
+  meta_pg_data:
+  analytics_pg_data:
+  opensearch_data:
